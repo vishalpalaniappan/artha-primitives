@@ -83,6 +83,31 @@ const generatePrimitiveSchema = (primitive) => {
         schema.impulse = primitive.impulse;
     }
 
+    // TODO: Do not hard code this, include in if schema and dynamically add the property
+    if (primitive.name === "if") {
+        schema.properties.else = {
+            type: "array",
+            items: {
+                type: "object",
+                properties: {
+                    name: {
+                        type: "string"
+                    }
+                },
+                required: ["name"]
+            }
+        };
+        schema.properties.elseif = {
+            type: "object",
+            properties: {
+                name: {
+                    const: "if"
+                }
+            },
+            required: ["name"]
+        }
+    }
+
 
     // Add all the required arguments to the list and also
     // add the entry to the properties key
@@ -142,7 +167,16 @@ const generatePrimitiveSchema = (primitive) => {
     if (primitive.type === "functional-primitive") {
         schema.required.push("body");
         schema.properties["body"] = {
-            type: "array"
+            type: "array",
+            items: {
+                type: "object",
+                properties: {
+                    name: {
+                        type: "string"
+                    }
+                },
+                required: ["name"]
+            }
         }
     }
 
